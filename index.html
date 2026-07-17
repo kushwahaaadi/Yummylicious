@@ -1,17 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YUMMYLICIOUS – Campus Food Courts</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yummylicious - Bennett University Campus Food Courts. Order food, skip the queue, and pay with tokens.">
+  <meta property="og:title" content="YUMMYLICIOUS – Campus Food Courts">
+  <meta property="og:description" content="Order food from Bennett University food courts without waiting in line.">
+  <meta property="og:image" content="bennett uni ig.webp">
+  <title>YUMMYLICIOUS – Campus Food Courts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <!-- ═══════ MAIN PAGE ═══════ -->
 <div id="mainPage">
   <div class="main">
+
+    <!-- Navbar -->
     <nav class="navbar">
       <div class="logo">Yummylicious</div>
       <div class="nav-center">
@@ -20,17 +26,25 @@
         <a href="#" id="contact-link">Contact</a>
       </div>
       <div class="nav-right">
-        <div class="token-pill" id="tokenPill" onclick="openWallet()">🪙 <span id="tokenBalance">0</span></div>
-        <div class="user-menu-btn" id="userMenuBtn" onclick="openWallet()">
+        <div class="token-pill" onclick="openWallet()" aria-label="Wallet Balance">
+          🪙 <span class="token-balance-display">0</span>
+        </div>
+        <div class="user-menu-btn" id="userMenuBtn" onclick="openWallet()" aria-label="Open User Wallet">
           <div class="user-avatar" id="userAvatar">?</div>
           <span id="userName">My Account</span>
         </div>
-        <button class="login-btn" id="loginNavBtn" onclick="window.location.href='login.html'">Login / Sign Up</button>
-        <button class="cart-pill" onclick="openCart()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-          Cart <span id="cart-count">0</span>
+        <button class="login-btn" id="loginNavBtn" onclick="window.location.href='login.html'">
+          Login / Sign Up
         </button>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+        <button class="cart-pill" onclick="openCart()" aria-label="Open Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          Cart <span class="cart-count-display">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Mobile Menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -43,84 +57,218 @@
       <a href="#" id="mobile-contact-link" onclick="toggleMobileMenu()">Contact</a>
     </div>
 
+    <!-- Hero -->
     <div class="hero">
-      <div class="hero-badge">Bennett University · Campus Food Courts</div>
+      <canvas id="heroParticles" class="hero-particles"></canvas>
+      <div class="hero-badge">✦ Bennett University · Campus Food Courts</div>
       <h1>Eat <span>Well,</span><br>Study More</h1>
       <p>Skip the queue. Order from your favourite campus food court, pick a time slot, and pay with tokens.</p>
       <div class="hero-stats">
-        <div class="hero-stat"><span class="hero-stat-num">6</span><span class="hero-stat-lbl">Food Courts</span></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="6">6</span>
+          <span class="hero-stat-lbl">Food Courts</span>
+        </div>
         <div class="hero-stat-divider"></div>
-        <div class="hero-stat"><span class="hero-stat-num">500+</span><span class="hero-stat-lbl">Menu Items</span></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">500+</span>
+          <span class="hero-stat-lbl">Menu Items</span>
+        </div>
         <div class="hero-stat-divider"></div>
-        <div class="hero-stat"><span class="hero-stat-num">0</span><span class="hero-stat-lbl">Minutes Wasted</span></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="0">0</span>
+          <span class="hero-stat-lbl">Minutes Wasted</span>
+        </div>
+      </div>
+      <a href="#courtsSection" class="hero-cta-btn">Explore Menus <span class="cta-arrow">→</span></a>
+    </div>
+
+    <!-- Marquee Ticker -->
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span class="marquee-item">🍛 Southern Stories</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">🍔 SnapEats</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">🥢 House of Chow</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">☕ Bistro</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">🧃 Quench</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">🍜 Maggie Hotspot</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">🍛 Southern Stories</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">🍔 SnapEats</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">🥢 House of Chow</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">☕ Bistro</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">🧃 Quench</span>
+        <span class="marquee-dot">✦</span>
+        <span class="marquee-item">🍜 Maggie Hotspot</span>
+        <span class="marquee-dot">✦</span>
       </div>
     </div>
 
-    <div class="courts-section">
+    <!-- How It Works (New) -->
+    <div class="how-it-works reveal">
+      <div class="section-label">How It Works</div>
+      <div class="how-steps">
+        <div class="how-step">
+          <span class="how-step-icon">🍽️</span>
+          <div class="how-step-num">Step 01</div>
+          <div class="how-step-title">Browse Menus</div>
+          <div class="how-step-desc">Pick a food court and explore the full menu with search and filters.</div>
+        </div>
+        <div class="how-step">
+          <span class="how-step-icon">⏱️</span>
+          <div class="how-step-num">Step 02</div>
+          <div class="how-step-title">Pick a Slot</div>
+          <div class="how-step-desc">Choose a 15-min pickup window to skip the queue completely.</div>
+        </div>
+        <div class="how-step">
+          <span class="how-step-icon">🪙</span>
+          <div class="how-step-num">Step 03</div>
+          <div class="how-step-title">Pay with Tokens</div>
+          <div class="how-step-desc">Use your campus token wallet — 1 token = ₹1. Instant and cashless.</div>
+        </div>
+        <div class="how-step">
+          <span class="how-step-icon">✅</span>
+          <div class="how-step-num">Step 04</div>
+          <div class="how-step-title">Pick Up</div>
+          <div class="how-step-desc">Show your Order ID and grab your meal. Zero minutes wasted.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promo Banner (New) -->
+    <div class="promo-banner reveal" id="promoBanner">
+      <div class="promo-text">🎉 New here? Sign up and get <strong>100 free tokens</strong> to start ordering instantly!</div>
+      <button class="promo-btn" onclick="window.location.href='login.html'">Get Free Tokens →</button>
+    </div>
+
+    <!-- Food Court Cards -->
+    <div class="courts-section" id="courtsSection">
       <div class="section-label">Choose a Food Court</div>
       <div class="cards-grid">
-        <div class="card">
-          <div class="card-img"><img src="Southern Stories.JPG" alt="Southern Stories" onerror="this.src='https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=600&q=80'"></div>
+
+        <div class="card fade-up delay-1">
+          <div class="card-img skeleton">
+            <img src="Southern Stories.JPG" alt="Southern Stories"
+                 onload="this.parentElement.classList.remove('skeleton')"
+                 onerror="this.src='https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=600&q=80'">
+            <div class="card-img-overlay">
+              <span class="card-overlay-name">Southern Stories</span>
+            </div>
+            <span class="card-item-count">27 items</span>
+          </div>
           <div class="card-body">
             <div class="card-cuisine">South Indian · Beverages</div>
             <div class="card-name">Southern Stories</div>
             <p class="card-desc">Dosas, idlis, uttapams and filter coffee — authentic South Indian comfort, made fresh every day.</p>
-            <button class="card-btn" onclick="showOrderPage('Southern Stories')">View Menu & Order →</button>
+            <button class="card-btn" onclick="showOrderPage('Southern Stories')">View Menu &amp; Order →</button>
           </div>
         </div>
-        <div class="card">
-          <div class="card-img"><img src="SNAPEATS.jpeg" alt="SnapEats" onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80'"></div>
+
+        <div class="card fade-up delay-2">
+          <div class="card-img skeleton">
+            <img src="SNAPEATS.jpeg" alt="SnapEats"
+                 onload="this.parentElement.classList.remove('skeleton')"
+                 onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80'">
+            <div class="card-img-overlay">
+              <span class="card-overlay-name">SnapEats</span>
+            </div>
+            <span class="card-item-count">66 items</span>
+          </div>
           <div class="card-body">
             <div class="card-cuisine">Fast Food · Snacks · Rolls · Biryani</div>
             <div class="card-name">SnapEats</div>
             <p class="card-desc">Burgers, momos, kathi rolls, wraps, biryanis, shakes — the all-day campus favourite.</p>
-            <button class="card-btn" onclick="showOrderPage('SnapEats')">View Menu & Order →</button>
+            <button class="card-btn" onclick="showOrderPage('SnapEats')">View Menu &amp; Order →</button>
           </div>
         </div>
-        <div class="card">
-          <div class="card-img"><img src="house of chow.jpg" alt="House of Chow" onerror="this.src='https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80'"></div>
+
+        <div class="card fade-up delay-3">
+          <div class="card-img skeleton">
+            <img src="house of chow.jpg" alt="House of Chow"
+                 onload="this.parentElement.classList.remove('skeleton')"
+                 onerror="this.src='https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80'">
+            <div class="card-img-overlay">
+              <span class="card-overlay-name">House of Chow</span>
+            </div>
+            <span class="card-item-count">38 items</span>
+          </div>
           <div class="card-body">
             <div class="card-cuisine">Chinese · Asian · Desserts</div>
             <div class="card-name">House of Chow</div>
             <p class="card-desc">Fried rice, chowmein, manchurian, spring rolls, momos and ice cream — all the Chinese comfort you need.</p>
-            <button class="card-btn" onclick="showOrderPage('House of Chow')">View Menu & Order →</button>
+            <button class="card-btn" onclick="showOrderPage('House of Chow')">View Menu &amp; Order →</button>
           </div>
         </div>
-        <div class="card">
-          <div class="card-img"><img src="Bistro.JPG" alt="Bistro" onerror="this.src='https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80'"></div>
+
+        <div class="card fade-up delay-4">
+          <div class="card-img skeleton">
+            <img src="Bistro.JPG" alt="Bistro"
+                 onload="this.parentElement.classList.remove('skeleton')"
+                 onerror="this.src='https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80'">
+            <div class="card-img-overlay">
+              <span class="card-overlay-name">Bistro</span>
+            </div>
+            <span class="card-item-count">36 items</span>
+          </div>
           <div class="card-body">
             <div class="card-cuisine">Chai · Sandwiches · Wraps · Parathas</div>
             <div class="card-name">Bistro</div>
             <p class="card-desc">Chai, sandwiches, parathas, burgers and wraps — your go-to for every break between lectures.</p>
-            <button class="card-btn" onclick="showOrderPage('Bistro')">View Menu & Order →</button>
+            <button class="card-btn" onclick="showOrderPage('Bistro')">View Menu &amp; Order →</button>
           </div>
         </div>
-        <div class="card">
-          <div class="card-img"><img src="Quench.JPG" alt="Quench" onerror="this.src='https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600&q=80'"></div>
+
+        <div class="card fade-up delay-5">
+          <div class="card-img skeleton">
+            <img src="Quench.JPG" alt="Quench"
+                 onload="this.parentElement.classList.remove('skeleton')"
+                 onerror="this.src='https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600&q=80'">
+            <div class="card-img-overlay">
+              <span class="card-overlay-name">Quench</span>
+            </div>
+            <span class="card-item-count">36 items</span>
+          </div>
           <div class="card-body">
             <div class="card-cuisine">Burgers · Fries · Shakes · Waffles</div>
             <div class="card-name">Quench</div>
             <p class="card-desc">Gourmet burgers, loaded fries, frothy shakes and freshly made waffles — the treat-yourself spot.</p>
-            <button class="card-btn" onclick="showOrderPage('Quench')">View Menu & Order →</button>
+            <button class="card-btn" onclick="showOrderPage('Quench')">View Menu &amp; Order →</button>
           </div>
         </div>
-        <div class="card">
-          <div class="card-img"><img src="Hotspot.JPG" alt="Maggie Hotspot" onerror="this.src='https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=600&q=80'"></div>
+
+        <div class="card fade-up delay-6">
+          <div class="card-img skeleton">
+            <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=600&q=80" alt="Maggie Hotspot"
+                 onload="this.parentElement.classList.remove('skeleton')">
+            <div class="card-img-overlay">
+              <span class="card-overlay-name">Maggie Hotspot</span>
+            </div>
+            <span class="card-item-count">32 items</span>
+          </div>
           <div class="card-body">
             <div class="card-cuisine">Maggi · Pasta · Hot Beverages</div>
             <div class="card-name">Maggie Hotspot</div>
             <p class="card-desc">Over 20 kinds of Maggi, macaroni, pazzta, cappuccinos and frappes — perfect late-night fuel.</p>
-            <button class="card-btn" onclick="showOrderPage('Maggie Hotspot')">View Menu & Order →</button>
+            <button class="card-btn" onclick="showOrderPage('Maggie Hotspot')">View Menu &amp; Order →</button>
           </div>
         </div>
+
       </div>
     </div>
 
-    <!-- FOOTER -->
+    <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-brand">
-          <div class="footer-logo">Yummylicious</div>
+          <div class="footer-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer;">Yummylicious</div>
           <p class="footer-tagline">Skip the queue. Eat better.</p>
         </div>
         <div class="footer-links">
@@ -128,9 +276,15 @@
           <a href="about.html">About</a>
           <a href="#" id="footer-contact-link">Contact</a>
         </div>
-        <div class="footer-copy">© 2025 · Made for students, by students · Bennett University</div>
+        <div class="footer-social">
+          <a href="https://www.instagram.com" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+        <div class="footer-copy">© 2025 · Made with ♥ at Bennett University</div>
       </div>
     </footer>
+
   </div>
 </div>
 
@@ -138,15 +292,22 @@
 <div class="order-page" id="orderPage">
   <nav class="navbar">
     <div class="logo">Yummylicious</div>
-    <div style="display:flex;gap:10px;align-items:center;">
-      <div class="token-pill" id="tokenPill2" onclick="openWallet()">🪙 <span id="tokenBalance2">0</span></div>
+    <div class="order-nav-controls">
+      <div class="token-pill" onclick="openWallet()" aria-label="Wallet Balance">
+        🪙 <span class="token-balance-display">0</span>
+      </div>
       <button class="back-btn" onclick="showMainPage()">← Back</button>
-      <button class="cart-pill" onclick="openCart()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px;"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-        Cart <span id="cart-count-2">0</span>
+      <button class="cart-pill" onclick="openCart()" aria-label="Open Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px;">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        Cart <span class="cart-count-display">0</span>
       </button>
     </div>
   </nav>
+
   <div class="order-inner">
     <div class="order-header">
       <div>
@@ -154,20 +315,31 @@
         <h2 class="order-title" id="orderTitle"></h2>
       </div>
     </div>
+
+    <!-- Search & Filters -->
     <div class="search-bar-wrapper">
       <div class="search-row">
         <div class="search-input-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
           <input type="text" class="search-input" id="searchInput" placeholder="Search dishes…" oninput="filterDishes()">
         </div>
         <div class="filter-btns">
           <button class="filter-btn active-all" id="filterAll" onclick="setFilter('all')">All</button>
-          <button class="filter-btn" id="filterVeg" onclick="setFilter('veg')"><span class="dot dot-veg"></span>Veg</button>
-          <button class="filter-btn" id="filterNonveg" onclick="setFilter('nonveg')"><span class="dot dot-nonveg"></span>Non-Veg</button>
+          <button class="filter-btn" id="filterVeg" onclick="setFilter('veg')">
+            <span class="dot dot-veg"></span>Veg
+          </button>
+          <button class="filter-btn" id="filterNonveg" onclick="setFilter('nonveg')">
+            <span class="dot dot-nonveg"></span>Non-Veg
+          </button>
         </div>
       </div>
       <div class="results-count" id="resultsCount"></div>
     </div>
+
+    <!-- Dish Cards Container -->
     <div class="dishes-container" id="dishesContainer"></div>
   </div>
 </div>
@@ -181,19 +353,26 @@
     </div>
     <div class="cart-items-scroll" id="cartItemsScroll"></div>
 
-    <!-- TIME SLOT PICKER -->
+    <!-- Time Slot Picker -->
     <div class="timeslot-section" id="timeslotSection">
       <div class="timeslot-label">⏱️ Pick a Pickup Time Slot</div>
       <div class="timeslot-grid" id="timeslotGrid"></div>
     </div>
 
+    <!-- Cart Footer -->
     <div class="cart-footer">
       <div class="balance-row" id="balanceRow" style="display:none;">
         <span class="bal-label">🪙 Your Token Balance</span>
         <span class="bal-val" id="cartBalanceDisplay">0 tokens</span>
       </div>
-      <div class="total-row"><span>Subtotal</span><span id="subtotalVal">₹ 0</span></div>
-      <div class="grand-row"><span>Total (tokens)</span><span id="grandTotal">🪙 0</span></div>
+      <div class="total-row">
+        <span>Subtotal</span>
+        <span id="subtotalVal">₹ 0</span>
+      </div>
+      <div class="grand-row">
+        <span>Total (tokens)</span>
+        <span id="grandTotal">🪙 0</span>
+      </div>
       <div class="insufficient" id="insufficientMsg">⚠️ Not enough tokens. Top up in your wallet.</div>
       <div class="no-slot-msg" id="noSlotMsg" style="display:none;">⚠️ Please select a pickup time slot.</div>
       <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">Proceed to Pay with Tokens</button>
@@ -238,7 +417,9 @@
     </div>
     <div class="history-section">
       <h3>📋 My Orders</h3>
-      <div id="orderHistoryList"><div class="empty-cart-msg" style="padding:20px 0;">Loading orders…</div></div>
+      <div id="orderHistoryList">
+        <div class="empty-cart-msg" style="padding:20px 0;">Loading orders…</div>
+      </div>
     </div>
     <button class="logout-link" onclick="logoutUser()">Logout</button>
   </div>
@@ -247,11 +428,23 @@
 <!-- ═══════ CONTACT POPUP ═══════ -->
 <div class="overlay-popup" id="contactPopup">
   <div class="contact-popup-box">
-    <h2 class="contact-popup-head">Contact Us <button class="popup-close-x" onclick="closeContact()">✕</button></h2>
+    <h2 class="contact-popup-head">
+      Contact Us
+      <button class="popup-close-x" onclick="closeContact()">✕</button>
+    </h2>
     <form action="https://formsubmit.co/kushwahaaadi007@gmail.com" method="POST">
-      <div class="form-group"><label>Your Name</label><input type="text" name="name" required placeholder="e.g. Aaditya Kushwaha"></div>
-      <div class="form-group"><label>Email Address</label><input type="email" name="email" required placeholder="your@email.com"></div>
-      <div class="form-group"><label>Message</label><textarea name="query" required placeholder="Tell us how we can help…"></textarea></div>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" name="name" required placeholder="e.g. Aaditya Kushwaha">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" required placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea name="query" required placeholder="Tell us how we can help…"></textarea>
+      </div>
       <input type="hidden" name="_subject" value="Yummylicious Contact Form">
       <input type="hidden" name="_captcha" value="false">
       <button type="submit" class="checkout-btn" style="margin-top:4px;">Send Message</button>
@@ -259,493 +452,19 @@
   </div>
 </div>
 
-<!-- TOAST -->
-<div class="toast" id="toast"><span id="toastMsg"></span></div>
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <span id="toastIcon">ℹ️</span>
+  <span id="toastMsg"></span>
+</div>
 
-<!-- ═══════ FOOD DATA ═══════ -->
-<script>
-const foodCourts = {
-  'Southern Stories': { cuisine: 'South Indian · Beverages', dishes: [
-    {name:'Plain Dosa',price:70,veg:true},{name:'Masala Dosa',price:80,veg:true},{name:'Rava Dosa',price:90,veg:true},{name:'Rava Onion/Masala Dosa',price:100,veg:true},{name:'Podi Butter Masala Dosa',price:100,veg:true},{name:'Paper/Mysore Masala Dosa',price:110,veg:true},{name:'Ghee Roast Masala Dosa',price:120,veg:true},{name:'Cheese/Paneer Dosa',price:120,veg:true},{name:'Tomato Onion Uttapam',price:90,veg:true},{name:'Veg Uttapam',price:100,veg:true},{name:'Paneer Uttapam',price:120,veg:true},{name:'Poori Bhaji',price:90,veg:true},{name:'Malabar Parotta – Veg Kurma',price:100,veg:true},{name:'Malabar Parotta – Paneer Bhurji',price:120,veg:true},{name:'Idli Sambhar',price:70,veg:true},{name:'Masala/Vegetable Idli',price:85,veg:true},{name:'Vada Sambar',price:75,veg:true},{name:'Dahi Vada',price:85,veg:true},{name:'Dal Vada/Upma/Poha',price:70,veg:true},{name:'Lemon/Sambar Rice',price:75,veg:true},{name:'Tomato/Tamarind Rice',price:90,veg:true},{name:'Curd Rice',price:100,veg:true},{name:'Hyderabadi Veg Rice',price:150,veg:true},{name:'Rasam',price:50,veg:true},{name:'Filter Coffee',price:40,veg:true},{name:'Cold Coffee',price:70,veg:true}
-  ]},
-  'SnapEats': { cuisine: 'Fast Food · Snacks · Rolls · Biryani', dishes: [
-    {name:'Cappuccino',price:49,veg:true},{name:'Hot Coffee',price:49,veg:true},{name:'Hot Chocolate',price:59,veg:true},{name:'Adrak Chai',price:10,veg:true},{name:'Adrak Chai – Kulhad',price:20,veg:true},{name:'Veg Sandwich',price:69,veg:true},{name:'Cheese Sandwich',price:99,veg:true},{name:'Paneer Tikka',price:99,veg:true},{name:'Chicken Tikka',price:129,veg:false},{name:'Seekh Kabab',price:129,veg:false},{name:'Veg Burger',price:59,veg:true},{name:'Peppy Paneer Burger',price:109,veg:true},{name:'Egg & Mayo Burger',price:99,veg:false},{name:'Chicken Burger',price:129,veg:false},{name:'Malai Paneer Tikka',price:249,veg:true},{name:'Malai Soya Chap',price:199,veg:true},{name:'Tandoori Mushroom',price:199,veg:true},{name:'Seekh Kabab – Chicken',price:299,veg:false},{name:'Seekh Kebab – Mutton',price:349,veg:false},{name:'Tandoori Chicken Half',price:199,veg:false},{name:'Tandoori Chicken Full',price:349,veg:false},{name:'Laccha Parantha',price:59,veg:true},{name:'Garlic Naan',price:59,veg:true},{name:'Butter Naan',price:59,veg:true},{name:'Chicken Keema Naan',price:139,veg:false},{name:'Mutton Keema Naan',price:199,veg:false},{name:'Peri Peri Fries',price:99,veg:true},{name:'Potato Wedges',price:99,veg:true},{name:'Sweet Corn',price:99,veg:true},{name:'Crispy Corn',price:129,veg:true},{name:'Crispy Chicken',price:159,veg:false},{name:'Veg Manchurian Dry',price:129,veg:true},{name:'Chicken Manchurian Dry',price:249,veg:false},{name:'Chilly Paneer Dry',price:159,veg:true},{name:'Chilly Chicken Dry',price:249,veg:false},{name:'Tomato Soup',price:79,veg:true},{name:'Vegetable Soup',price:79,veg:true},{name:'Chicken Soup',price:119,veg:false},{name:'Veg Momos Steamed (8pcs)',price:99,veg:true},{name:'Veg Momos Fried (8pcs)',price:119,veg:true},{name:'Paneer Momos Steamed (8pcs)',price:119,veg:true},{name:'Chicken Momos Steamed (8pcs)',price:129,veg:false},{name:'Chicken Momos Fried (8pcs)',price:139,veg:false},{name:'Pav Bhaji',price:70,veg:true},{name:'Chole Bhature',price:89,veg:true},{name:'Vada Pao',price:49,veg:true},{name:'Classic Bread Omelette',price:79,veg:false},{name:'Chicken Bread Omelette',price:129,veg:false},{name:'Cold Coffee',price:85,veg:true},{name:'Mint Mojito',price:85,veg:true},{name:'Pineapple Shake',price:85,veg:true},{name:'Strawberry Shake',price:85,veg:true},{name:'Veg Kathi Roll',price:99,veg:true},{name:'Paneer Kathi Roll',price:119,veg:true},{name:'Egg Roll',price:89,veg:false},{name:'Chicken Tikka Roll',price:149,veg:false},{name:'Chicken Shawarma Roll',price:159,veg:false},{name:'White Pasta',price:99,veg:true},{name:'Cheese Pasta',price:139,veg:true},{name:'Chicken Pasta',price:149,veg:false},{name:'Aloo Pyaz Parantha with Curd',price:90,veg:true},{name:'Paneer Parantha with Curd',price:99,veg:true},{name:'Egg Parantha with Curd',price:119,veg:false},{name:'Veg Combo (Rice/Rajma/Chole)',price:89,veg:true},{name:'Rice & Paneer Combo',price:149,veg:true},{name:'Chicken Curry with Rice/Parantha',price:159,veg:false},{name:'Chicken Biryani with Sallan',price:299,veg:false},{name:'Premium Thali – Veg',price:199,veg:true},{name:'Premium Thali – Non Veg',price:299,veg:false},{name:'Fried Rice – Veg',price:149,veg:true},{name:'Fried Rice – Chicken',price:249,veg:false},{name:'Hakka Noodles – Veg',price:149,veg:true},{name:'Hakka Noodles – Chicken',price:249,veg:false},{name:'Chinese Platter – Veg',price:249,veg:true},{name:'Chinese Platter – Non Veg',price:349,veg:false}
-  ]},
-  'House of Chow': { cuisine: 'Chinese · Asian · Desserts', dishes: [
-    {name:'Veg Fried Rice (Half)',price:100,veg:true},{name:'Veg Fried Rice (Full)',price:140,veg:true},{name:'Chicken Fried Rice (Half)',price:140,veg:false},{name:'Chicken Fried Rice (Full)',price:220,veg:false},{name:'Paneer Fried Rice (Half)',price:140,veg:true},{name:'Paneer Fried Rice (Full)',price:230,veg:true},{name:'Egg Fried Rice (Half)',price:100,veg:false},{name:'Chilli Garlic Fried Rice (Full)',price:160,veg:true},{name:'Veg Hakka Noodles (Half)',price:85,veg:true},{name:'Veg Hakka Noodles (Full)',price:120,veg:true},{name:'Chicken Hakka Noodles (Half)',price:150,veg:false},{name:'Chicken Hakka Noodles (Full)',price:200,veg:false},{name:'Veg Chowmein (Half)',price:85,veg:true},{name:'Veg Chowmein (Full)',price:120,veg:true},{name:'Chicken Chowmein (Half)',price:150,veg:false},{name:'Chicken Chowmein (Full)',price:200,veg:false},{name:'Chilli Paneer (Half)',price:115,veg:true},{name:'Chilli Paneer (Full)',price:150,veg:true},{name:'Chilli Chicken (Half)',price:157,veg:false},{name:'Chilli Chicken (Full)',price:210,veg:false},{name:'Veg Spring Roll',price:105,veg:true},{name:'Chicken Spring Roll',price:137,veg:false},{name:'Veg Steam Momos',price:95,veg:true},{name:'Veg Kurkure Momos',price:120,veg:true},{name:'Chicken Steam Momos',price:119,veg:false},{name:'Chicken Kurkure Momos',price:160,veg:false},{name:'Crispy Chilli Potato (Full)',price:115,veg:true},{name:'Peri Peri Fries (Half)',price:84,veg:true},{name:'Peri Peri Fries (Full)',price:155,veg:true},{name:'Cheese Fries (Full)',price:175,veg:true},{name:'Chow Box (Veg)',price:199,veg:true},{name:'Chow Box (Paneer)',price:229,veg:true},{name:'Chow Box (Chicken)',price:249,veg:false},{name:'Bento Box (Veg)',price:299,veg:true},{name:'Bento Box (Chicken)',price:349,veg:false},{name:'Vanilla Shake',price:80,veg:true},{name:'Chocolate Shake',price:80,veg:true},{name:'Oreo Shake',price:147,veg:true},{name:'Hot Chocolate Fudge',price:130,veg:true},{name:'Brownie Sundae',price:150,veg:true},{name:'Cold Coffee',price:80,veg:true},{name:'Classic Mint Mojito',price:80,veg:true},{name:'Fresh Lime Soda',price:70,veg:true}
-  ]},
-  'Bistro': { cuisine: 'Chai · Sandwiches · Wraps · Parathas', dishes: [
-    {name:'Adrak Chai (Small)',price:11,veg:true},{name:'Adrak Chai (Regular)',price:16,veg:true},{name:'Adrak Chai (Large)',price:21,veg:true},{name:'Masala Chai (Regular)',price:21,veg:true},{name:'Masala Chai (Large)',price:26,veg:true},{name:'Kadak Elaichi Chai (Regular)',price:21,veg:true},{name:'Lemon Tea (Regular)',price:21,veg:true},{name:'Hot Coffee (Regular)',price:45,veg:true},{name:'Cold Coffee',price:69,veg:true},{name:'Caramel / Hazelnut Coffee',price:104,veg:true},{name:'Aloo Samosa',price:20,veg:true},{name:'Kachori Sabji',price:50,veg:true},{name:'Garlic Toast with Cheese',price:68,veg:true},{name:'Aloo Tikki Sandwich',price:95,veg:true},{name:'Cheese Grilled Sandwich',price:95,veg:true},{name:'Paneer Masala Sandwich',price:126,veg:true},{name:'Paneer Makhani Sandwich',price:147,veg:true},{name:'Veg Burger',price:63,veg:true},{name:'Crispy Paneer Burger',price:116,veg:true},{name:'Maharaja Burger',price:140,veg:true},{name:'Chicken Burger',price:137,veg:false},{name:'White Sauce Pasta',price:105,veg:true},{name:'Red Sauce Pasta',price:105,veg:true},{name:'Paneer Tikka Wrap',price:137,veg:true},{name:'Paneer Shawarma Wrap',price:147,veg:true},{name:'Chicken Tikka Wrap',price:189,veg:false},{name:'Chicken Shawarma Wrap',price:189,veg:false},{name:'Aloo Paratha',price:75,veg:true},{name:'Paneer Paratha',price:95,veg:true},{name:'Gobhi Paratha',price:75,veg:true},{name:'Choly Bhature',price:90,veg:true},{name:'Poori Sabji',price:50,veg:true},{name:'Bread Omelette',price:63,veg:false},{name:'Masala Omelette',price:58,veg:false},{name:'Cheese Omelette',price:93,veg:false}
-  ]},
-  'Quench': { cuisine: 'Burgers · Fries · Shakes · Waffles', dishes: [
-    {name:'Retro Aloo Tikki Burger',price:55,veg:true},{name:'Spicy Chilly Lava Burger',price:65,veg:true},{name:'Classic Veggie Burger',price:65,veg:true},{name:'Crunchy Paneer Burger',price:85,veg:true},{name:'Paneer Makhani Burger',price:85,veg:true},{name:'Maharaja Burger',price:120,veg:true},{name:'Classic Fries With Mayo',price:60,veg:true},{name:'Peri Peri Fries With Mayo',price:70,veg:true},{name:'Say Cheese Fries',price:75,veg:true},{name:'Fire n Cheese Fries',price:80,veg:true},{name:'Mexican Salsa Fries',price:85,veg:true},{name:'Arrabiata Pasta',price:90,veg:true},{name:'Alfredo Pasta',price:90,veg:true},{name:'Aloo Wraps',price:70,veg:true},{name:'Tandoori Veggie Wrap',price:80,veg:true},{name:'Veg Paneer Wrap',price:90,veg:true},{name:'Chilli Cheese Garlic Bread',price:110,veg:true},{name:'Veg Masala Grilled Sandwich',price:65,veg:true},{name:'Creamy Cheese Corn Sandwich',price:75,veg:true},{name:'Spicy Paneer & Jalapeño Sandwich',price:90,veg:true},{name:'Hara Bara Kabab Sub',price:110,veg:true},{name:'Paneer Tikka Sub',price:110,veg:true},{name:'Banana Shake',price:60,veg:true},{name:'Mango Shake',price:60,veg:true},{name:'Chocolate Shake',price:70,veg:true},{name:'Cold Coffee Shake',price:70,veg:true},{name:'Choc Oreo Shake',price:85,veg:true},{name:'Hazelnut Cold Coffee Shake',price:85,veg:true},{name:'Crunchy Caramel Shake',price:85,veg:true},{name:'Choco Waffle',price:70,veg:true},{name:'Strawberry Waffle',price:70,veg:true},{name:'Nutella Waffle',price:95,veg:true},{name:'Blue Berry Mocktail',price:70,veg:true},{name:'Water Melon Juice',price:60,veg:true},{name:'Mosambi Juice',price:70,veg:true}
-  ]},
-  'Maggie Hotspot': { cuisine: 'Maggi · Pasta · Hot Beverages', dishes: [
-    {name:'Double Maggi',price:45,veg:true},{name:'Butter Maggi',price:50,veg:true},{name:'Oregano Maggi',price:50,veg:true},{name:'Corn Maggi',price:50,veg:true},{name:'Onion Capsicum Maggi',price:55,veg:true},{name:'Peri Peri Maggi',price:55,veg:true},{name:'Fusion Maggi',price:55,veg:true},{name:'Butter Double Masala Maggi',price:60,veg:true},{name:'Cheese Maggi',price:60,veg:true},{name:'Schezwan Maggi',price:60,veg:true},{name:'Chilli Garlic Maggi',price:60,veg:true},{name:'Tomato Pazzta',price:60,veg:true},{name:'Cheese Macaroni',price:60,veg:true},{name:'Corn and Cheese Maggi',price:70,veg:true},{name:'Chilli Garlic Cheese Maggi',price:70,veg:true},{name:'Espresso',price:20,veg:true},{name:'Cardamom Tea',price:20,veg:true},{name:'Hot Milk',price:20,veg:true},{name:'Masala Tea',price:20,veg:true},{name:'Cappuccino',price:30,veg:true},{name:'Café Latte',price:30,veg:true},{name:'Ginger & Honey Tea',price:30,veg:true},{name:'Café Mocha',price:35,veg:true},{name:'Hot Chocolate',price:35,veg:true},{name:'Irish Cappuccino',price:40,veg:true},{name:'Caramel Cappuccino',price:40,veg:true},{name:'Hazelnut Cappuccino',price:40,veg:true},{name:'Lemon Ice Tea (Regular)',price:40,veg:true},{name:'Frappe (Regular)',price:55,veg:true},{name:'Irish Frappe',price:75,veg:true},{name:'Caramel Frappe',price:75,veg:true},{name:'Chocolate Frappe',price:75,veg:true},{name:'Hazelnut Frappe',price:75,veg:true},{name:'Kit Kat Frappe',price:75,veg:true}
-  ]}
-};
+<!-- Scroll to Top -->
+<button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
 
-// ── TIME SLOT GENERATOR (8am–10pm in 15-min blocks) ──
-function generateTimeSlots() {
-  const slots = [];
-  for (let h = 8; h < 22; h++) {
-    for (let m = 0; m < 60; m += 15) {
-      const start = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}`;
-      const endM = m + 15;
-      const endH = endM >= 60 ? h + 1 : h;
-      const end = `${endH.toString().padStart(2,'0')}:${(endM % 60).toString().padStart(2,'0')}`;
-      const label = `${fmt12(h,m)} – ${fmt12(endH, endM%60)}`;
-      slots.push({ value: start, label });
-    }
-  }
-  return slots;
-}
-function fmt12(h, m) {
-  const ampm = h < 12 ? 'AM' : 'PM';
-  const hh = h % 12 || 12;
-  return `${hh}:${m.toString().padStart(2,'0')} ${ampm}`;
-}
-</script>
+<!-- Cursor Glow (Desktop Only) -->
+<div class="cursor-glow" id="cursorGlow"></div>
 
-<!-- ═══════ FIREBASE + APP LOGIC ═══════ -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, updateDoc, addDoc, collection, query, where, orderBy, getDocs, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCaXRtutZ8oJbJIME8mfUf3lFyIcyq5vzo",
-  authDomain: "yummylicious-b58c8.firebaseapp.com",
-  projectId: "yummylicious-b58c8",
-  storageBucket: "yummylicious-b58c8.firebasestorage.app",
-  messagingSenderId: "18438308478",
-  appId: "1:18438308478:web:245ac251940787ee888e2f",
-  measurementId: "G-EVGNQ9T4LT"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-let currentUser = null;
-let userTokens = 0;
-
-// ── AUTH STATE ──
-onAuthStateChanged(auth, async user => {
-  if (user) {
-    currentUser = user;
-    const snap = await getDoc(doc(db, 'users', user.uid));
-    if (snap.exists()) {
-      const data = snap.data();
-      userTokens = data.tokens ?? 0;
-      const name = data.name || user.email;
-      const initials = name.charAt(0).toUpperCase();
-      document.getElementById('loginNavBtn').style.display = 'none';
-      document.querySelectorAll('.token-pill').forEach(el => { el.style.display = 'flex'; });
-      document.getElementById('tokenPill2').style.display = 'flex';
-      document.getElementById('userMenuBtn').style.display = 'flex';
-      document.getElementById('userAvatar').textContent = initials;
-      document.getElementById('userName').textContent = name.split(' ')[0];
-      updateTokenDisplays();
-      document.getElementById('balanceRow').style.display = 'flex';
-    }
-  } else {
-    currentUser = null;
-    userTokens = 0;
-    document.getElementById('loginNavBtn').style.display = '';
-    document.querySelectorAll('.token-pill').forEach(el => { el.style.display = 'none'; });
-    document.getElementById('tokenPill2').style.display = 'none';
-    document.getElementById('userMenuBtn').style.display = 'none';
-    document.getElementById('balanceRow').style.display = 'none';
-  }
-});
-
-function updateTokenDisplays() {
-  document.getElementById('tokenBalance').textContent = userTokens;
-  document.getElementById('tokenBalance2').textContent = userTokens;
-  document.getElementById('walletBalance').textContent = userTokens;
-  document.getElementById('cartBalanceDisplay').textContent = userTokens + ' tokens';
-}
-
-// ── CART STATE ──
-let cart = [];
-let currentFilter = 'all';
-let currentCourt = null;
-let selectedSlot = null;
-const PLACEHOLDER = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=70';
-
-// ── MOBILE MENU ──
-window.toggleMobileMenu = function() {
-  document.getElementById('mobileNav').classList.toggle('open');
-};
-
-// ── NAVIGATION ──
-window.showOrderPage = function(courtName) {
-  currentCourt = courtName;
-  currentFilter = 'all';
-  selectedSlot = null;
-  document.getElementById('mainPage').style.display = 'none';
-  document.getElementById('orderPage').style.display = 'block';
-  document.getElementById('orderTitle').textContent = courtName;
-  document.getElementById('orderCuisineLabel').textContent = foodCourts[courtName].cuisine;
-  document.getElementById('searchInput').value = '';
-  setFilterUI('all');
-  renderDishes();
-  window.scrollTo(0, 0);
-  syncCartCounts();
-};
-
-window.showMainPage = function() {
-  document.getElementById('mainPage').style.display = 'block';
-  document.getElementById('orderPage').style.display = 'none';
-  window.scrollTo(0, 0);
-};
-
-// ── DISHES ──
-window.filterDishes = function() { renderDishes(); };
-
-function renderDishes() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  const dishes = foodCourts[currentCourt].dishes;
-  const container = document.getElementById('dishesContainer');
-  container.innerHTML = '';
-
-  const filtered = dishes.filter(d => {
-    const match = d.name.toLowerCase().includes(q);
-    if (currentFilter === 'veg') return match && d.veg === true;
-    if (currentFilter === 'nonveg') return match && d.veg === false;
-    return match;
-  });
-
-  document.getElementById('resultsCount').innerHTML = `Showing <span>${filtered.length}</span> of ${dishes.length} items`;
-
-  if (filtered.length === 0) {
-    container.innerHTML = `<div class="no-results"><h3>No items found</h3><p>Try a different search or filter.</p></div>`;
-    return;
-  }
-
-  filtered.forEach(dish => {
-    const dotColor = dish.veg ? 'var(--veg)' : 'var(--nonveg)';
-    const card = document.createElement('div');
-    card.className = 'dish-card';
-    card.innerHTML = `
-      <div class="dish-img-wrap"><img src="${PLACEHOLDER}" alt="${dish.name}" loading="lazy"></div>
-      <div class="dish-body">
-        <div class="dish-type-dot" style="background:${dotColor};border-color:${dotColor};"></div>
-        <div class="dish-name">${dish.name}</div>
-        <div class="dish-price">₹ ${dish.price} <span style="font-size:11px;color:var(--muted);font-weight:400;">· 🪙 ${dish.price}</span></div>
-        <div class="qty-row">
-          <button class="qty-btn minus">−</button>
-          <span class="qty-num">1</span>
-          <button class="qty-btn plus">+</button>
-        </div>
-        <button class="add-btn">Add to Cart</button>
-      </div>`;
-    const minus = card.querySelector('.minus');
-    const plus = card.querySelector('.plus');
-    const qtyEl = card.querySelector('.qty-num');
-    const addBtn = card.querySelector('.add-btn');
-    minus.addEventListener('click', () => { const q = parseInt(qtyEl.textContent); if (q > 1) qtyEl.textContent = q - 1; });
-    plus.addEventListener('click', () => { qtyEl.textContent = parseInt(qtyEl.textContent) + 1; });
-    addBtn.addEventListener('click', () => {
-      addToCart(dish.name, dish.price, parseInt(qtyEl.textContent));
-      addBtn.textContent = '✓ Added!'; addBtn.classList.add('added');
-      setTimeout(() => { addBtn.textContent = 'Add to Cart'; addBtn.classList.remove('added'); qtyEl.textContent = 1; }, 1200);
-    });
-    container.appendChild(card);
-  });
-}
-
-window.setFilter = function(f) { currentFilter = f; setFilterUI(f); renderDishes(); };
-function setFilterUI(f) {
-  document.getElementById('filterAll').className = 'filter-btn' + (f === 'all' ? ' active-all' : '');
-  document.getElementById('filterVeg').className = 'filter-btn' + (f === 'veg' ? ' active-veg' : '');
-  document.getElementById('filterNonveg').className = 'filter-btn' + (f === 'nonveg' ? ' active-nonveg' : '');
-}
-
-// ── CART ──
-function addToCart(name, price, qty) {
-  const existing = cart.find(i => i.name === name);
-  if (existing) existing.qty += qty; else cart.push({ name, price, qty, court: currentCourt });
-  syncCartCounts();
-  showToast(`${name} added! 🛒`);
-}
-
-function syncCartCounts() {
-  const total = cart.reduce((s, i) => s + i.qty, 0);
-  document.getElementById('cart-count').textContent = total;
-  document.getElementById('cart-count-2').textContent = total;
-}
-
-// ── TIME SLOTS ──
-function renderTimeSlots() {
-  const grid = document.getElementById('timeslotGrid');
-  const slots = generateTimeSlots();
-  const now = new Date();
-  const nowMins = now.getHours() * 60 + now.getMinutes();
-  grid.innerHTML = '';
-  slots.forEach(slot => {
-    const [sh, sm] = slot.value.split(':').map(Number);
-    const slotMins = sh * 60 + sm;
-    const isPast = slotMins <= nowMins;
-    const btn = document.createElement('button');
-    btn.className = 'slot-btn' + (isPast ? ' slot-past' : '') + (selectedSlot === slot.value ? ' slot-active' : '');
-    btn.textContent = slot.label;
-    btn.disabled = isPast;
-    btn.onclick = () => {
-      selectedSlot = slot.value;
-      document.getElementById('noSlotMsg').style.display = 'none';
-      renderTimeSlots();
-    };
-    grid.appendChild(btn);
-  });
-  // Scroll to current time
-  const firstActive = grid.querySelector('.slot-btn:not(.slot-past)');
-  if (firstActive) firstActive.scrollIntoView({ block: 'nearest', inline: 'start' });
-}
-
-window.openCart = function() { renderCart(); renderTimeSlots(); document.getElementById('cartPopup').classList.add('open'); };
-window.closeCart = function() { document.getElementById('cartPopup').classList.remove('open'); };
-
-function renderCart() {
-  const scroll = document.getElementById('cartItemsScroll');
-  scroll.innerHTML = '';
-  let total = 0;
-
-  if (cart.length === 0) {
-    scroll.innerHTML = `<div class="empty-cart-msg"><div class="icon">🛒</div>Your cart is empty.<br><span style="font-size:13px;color:var(--muted)">Add something delicious!</span></div>`;
-    document.getElementById('grandTotal').textContent = '🪙 0';
-    document.getElementById('subtotalVal').textContent = '₹ 0';
-    document.getElementById('timeslotSection').style.display = 'none';
-    document.getElementById('checkoutBtn').disabled = false;
-    document.getElementById('insufficientMsg').style.display = 'none';
-    return;
-  }
-
-  document.getElementById('timeslotSection').style.display = 'block';
-
-  // Group by court
-  const byCourt = {};
-  cart.forEach(item => {
-    if (!byCourt[item.court]) byCourt[item.court] = [];
-    byCourt[item.court].push(item);
-  });
-
-  Object.entries(byCourt).forEach(([court, items]) => {
-    const courtLabel = document.createElement('div');
-    courtLabel.className = 'cart-court-label';
-    courtLabel.textContent = '📍 ' + court;
-    scroll.appendChild(courtLabel);
-    items.forEach((item, _) => {
-      const globalIdx = cart.indexOf(item);
-      const itemTotal = item.price * item.qty;
-      total += itemTotal;
-      const row = document.createElement('div');
-      row.className = 'cart-item-row';
-      row.innerHTML = `
-        <span class="cart-item-name">${item.name}</span>
-        <span class="cart-item-price">₹${item.price}</span>
-        <span class="cart-item-qty">×${item.qty}</span>
-        <span class="cart-item-total">₹${itemTotal}</span>
-        <span class="cart-item-remove" onclick="removeFromCart(${globalIdx})">✕</span>`;
-      scroll.appendChild(row);
-    });
-  });
-
-  document.getElementById('subtotalVal').textContent = '₹ ' + total;
-  document.getElementById('grandTotal').textContent = '🪙 ' + total;
-  document.getElementById('cartBalanceDisplay').textContent = userTokens + ' tokens';
-
-  if (currentUser && userTokens < total) {
-    document.getElementById('insufficientMsg').style.display = 'block';
-    document.getElementById('checkoutBtn').disabled = true;
-    document.getElementById('checkoutBtn').textContent = 'Not Enough Tokens';
-  } else {
-    document.getElementById('insufficientMsg').style.display = 'none';
-    document.getElementById('checkoutBtn').disabled = false;
-    document.getElementById('checkoutBtn').textContent = currentUser ? 'Pay with Tokens' : 'Login to Order';
-  }
-}
-
-window.removeFromCart = function(i) { cart.splice(i, 1); syncCartCounts(); renderCart(); renderTimeSlots(); };
-
-// ── CHECKOUT ──
-window.checkout = async function() {
-  if (!currentUser) { closeCart(); window.location.href = 'login.html'; return; }
-  if (cart.length === 0) { showToast('Your cart is empty!'); return; }
-  if (!selectedSlot) {
-    document.getElementById('noSlotMsg').style.display = 'block';
-    document.getElementById('timeslotSection').scrollIntoView({ behavior: 'smooth' });
-    return;
-  }
-
-  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  if (userTokens < total) { showToast('Not enough tokens!'); return; }
-
-  const btn = document.getElementById('checkoutBtn');
-  btn.disabled = true; btn.textContent = 'Placing order…';
-
-  try {
-    await updateDoc(doc(db, 'users', currentUser.uid), { tokens: increment(-total) });
-
-    // Get slot label
-    const slots = generateTimeSlots();
-    const slotObj = slots.find(s => s.value === selectedSlot);
-    const slotLabel = slotObj ? slotObj.label : selectedSlot;
-
-    // Group courts
-    const courts = [...new Set(cart.map(i => i.court))];
-
-    const orderRef = await addDoc(collection(db, 'orders'), {
-      userId: currentUser.uid,
-      userEmail: currentUser.email,
-      items: cart.map(i => ({ name: i.name, price: i.price, qty: i.qty, court: i.court })),
-      total,
-      tokensUsed: total,
-      foodCourt: courts.join(', '),
-      pickupSlot: selectedSlot,
-      pickupSlotLabel: slotLabel,
-      status: 'pending',
-      createdAt: serverTimestamp()
-    });
-
-    const shortId = orderRef.id.slice(-6).toUpperCase();
-    userTokens -= total;
-    updateTokenDisplays();
-
-    // Show confirmation
-    closeCart();
-    showConfirmation(shortId, slotLabel, cart, total);
-
-    cart = [];
-    selectedSlot = null;
-    syncCartCounts();
-  } catch(e) {
-    showToast('Something went wrong. Please try again.');
-    btn.disabled = false; btn.textContent = 'Pay with Tokens';
-  }
-};
-
-function showConfirmation(orderId, slot, items, total) {
-  document.getElementById('confirmOrderId').textContent = '#' + orderId;
-  document.getElementById('confirmSlot').innerHTML = `⏱️ Pickup slot: <strong>${slot}</strong>`;
-  document.getElementById('confirmItems').innerHTML = items.map(i => `<span>${i.name} ×${i.qty}</span>`).join('');
-  document.getElementById('confirmTotal').innerHTML = `🪙 ${total} tokens used`;
-  document.getElementById('confirmPopup').classList.add('open');
-}
-
-window.closeConfirm = function() { document.getElementById('confirmPopup').classList.remove('open'); };
-
-// ── WALLET ──
-window.openWallet = async function() {
-  if (!currentUser) { window.location.href = 'login.html'; return; }
-  const snap = await getDoc(doc(db, 'users', currentUser.uid));
-  if (snap.exists()) {
-    userTokens = snap.data().tokens ?? 0;
-    document.getElementById('walletUserName').textContent = snap.data().name || currentUser.email;
-    updateTokenDisplays();
-  }
-  await loadOrderHistory();
-  document.getElementById('walletPopup').classList.add('open');
-};
-window.closeWallet = function() { document.getElementById('walletPopup').classList.remove('open'); };
-
-const STATUS_CONFIG = {
-  pending:    { label: '🟡 Pending',   cls: 'status-pending' },
-  preparing:  { label: '🟠 Preparing', cls: 'status-preparing' },
-  ready:      { label: '✅ Ready!',     cls: 'status-ready' }
-};
-
-async function loadOrderHistory() {
-  const list = document.getElementById('orderHistoryList');
-  list.innerHTML = '<div style="color:var(--muted);font-size:14px;padding:10px 0;">Loading…</div>';
-  try {
-    const q = query(collection(db, 'orders'), where('userId', '==', currentUser.uid), orderBy('createdAt', 'desc'));
-    const snap = await getDocs(q);
-    const orders = [];
-    snap.forEach(d => orders.push({ id: d.id, ...d.data() }));
-    if (orders.length === 0) {
-      list.innerHTML = '<div style="color:var(--muted);font-size:14px;padding:10px 0;">No orders yet. Start ordering!</div>';
-      return;
-    }
-    list.innerHTML = orders.map(o => {
-      const sc = STATUS_CONFIG[o.status] || STATUS_CONFIG.pending;
-      return `
-      <div class="order-history-item">
-        <div class="oh-top">
-          <span style="font-size:13px;color:var(--muted);">${o.foodCourt || '—'}</span>
-          <span class="order-status-badge ${sc.cls}">${sc.label}</span>
-        </div>
-        <div class="oh-items">${(o.items||[]).map(i=>`${i.name} ×${i.qty}`).join(' · ')}</div>
-        ${o.pickupSlotLabel ? `<div class="oh-slot">⏱️ ${o.pickupSlotLabel}</div>` : ''}
-        <div class="oh-bottom">
-          <span class="oh-total">🪙 ${o.tokensUsed}</span>
-          <span class="oh-date">${o.createdAt ? new Date(o.createdAt.seconds*1000).toLocaleString('en-IN') : '—'}</span>
-        </div>
-        <div class="oh-id">Order #${o.id.slice(-6).toUpperCase()}</div>
-      </div>`;
-    }).join('');
-  } catch(e) {
-    list.innerHTML = '<div style="color:var(--muted);font-size:14px;">Could not load orders.</div>';
-  }
-}
-
-// ── REDEEM VOUCHER ──
-window.redeemVoucher = async function() {
-  if (!currentUser) { window.location.href = 'login.html'; return; }
-  const code = document.getElementById('voucherInput').value.trim().toUpperCase();
-  if (!code) { showVoucherMsg('Enter a voucher code.', 'error'); return; }
-  try {
-    const snap = await getDocs(collection(db, 'vouchers'));
-    let voucherDoc = null;
-    snap.forEach(d => { if (d.data().code === code && !d.data().usedBy) voucherDoc = { id: d.id, ...d.data() }; });
-    if (!voucherDoc) { showVoucherMsg('Invalid or already used code.', 'error'); return; }
-    await updateDoc(doc(db, 'vouchers', voucherDoc.id), { usedBy: currentUser.uid, usedByEmail: currentUser.email });
-    await updateDoc(doc(db, 'users', currentUser.uid), { tokens: increment(voucherDoc.value) });
-    userTokens += voucherDoc.value;
-    updateTokenDisplays();
-    document.getElementById('voucherInput').value = '';
-    showVoucherMsg(`🎉 Redeemed! +${voucherDoc.value} tokens added.`, 'success');
-  } catch(e) {
-    showVoucherMsg('Something went wrong. Try again.', 'error');
-  }
-};
-
-function showVoucherMsg(text, type) {
-  const el = document.getElementById('redeemMsg');
-  el.textContent = text; el.className = 'msg ' + type;
-  setTimeout(() => el.className = 'msg', 4000);
-}
-
-// ── LOGOUT ──
-window.logoutUser = async function() {
-  await signOut(auth);
-  closeWallet();
-  showToast('Logged out.');
-  cart = []; syncCartCounts();
-};
-
-// ── CONTACT ──
-const openContact = () => document.getElementById('contactPopup').classList.add('open');
-window.closeContact = function() { document.getElementById('contactPopup').classList.remove('open'); };
-document.getElementById('contact-link').addEventListener('click', e => { e.preventDefault(); openContact(); });
-document.getElementById('footer-contact-link').addEventListener('click', e => { e.preventDefault(); openContact(); });
-const mobileContact = document.getElementById('mobile-contact-link');
-if (mobileContact) mobileContact.addEventListener('click', e => { e.preventDefault(); openContact(); });
-
-// Close on outside click
-['cartPopup','walletPopup','contactPopup','confirmPopup'].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) el.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
-});
-
-// ── TOAST ──
-window.showToast = function(msg) {
-  const t = document.getElementById('toast');
-  document.getElementById('toastMsg').textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
-};
-</script>
+<!-- ═══════ APP LOGIC ═══════ -->
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -271,6 +271,19 @@ tr:hover td { background: rgba(255,255,255,0.015); }
     </div>
   </div>
 
+  <!-- REVENUE BY OUTLET -->
+  <div class="section">
+    <div class="section-title">📊 Revenue by Outlet</div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Food Court</th><th>Total Earnings (Tokens)</th></tr></thead>
+          <tbody id="revenueTableBody"><tr><td colspan="2" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- ADD TOKENS -->
   <div class="section">
     <div class="section-title">💰 Add Tokens to Student</div>
@@ -357,6 +370,15 @@ tr:hover td { background: rgba(255,255,255,0.015); }
   <div class="page-title" id="courtPageTitle">Food Court Dashboard</div>
   <div class="page-sub" id="courtPageSub">Manage incoming orders and update their status.</div>
 
+  <!-- COURT STATS -->
+  <div class="stats-row" style="grid-template-columns: 1fr;">
+    <div class="stat-card revenue-card" style="max-width: 320px;">
+      <div class="rev-label">Your Total Earnings</div>
+      <div class="rev-num" id="courtStatRevenue">—</div>
+      <div class="rev-sub">tokens earned</div>
+    </div>
+  </div>
+
   <div class="court-tabs">
     <button class="court-tab active" id="tabPending" onclick="setCourtTab('pending')">🟡 Pending</button>
     <button class="court-tab" id="tabPreparing" onclick="setCourtTab('preparing')">🟠 Preparing</button>
@@ -378,6 +400,9 @@ tr:hover td { background: rgba(255,255,255,0.015); }
 
 <!-- TOAST -->
 <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<!-- AUDIO ALERT -->
+<audio id="alertSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -403,6 +428,7 @@ let allUsers = [];
 let allOrdersData = [];
 let currentCourtFilter = 'pending';
 let loggedInCourtName = '';
+let previousPendingCount = 0;
 
 // ── ROLE SELECTOR ──
 window.selectRole = function(role) {
@@ -520,22 +546,49 @@ async function loadVouchers() {
 }
 
 async function loadOrders() {
-  const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'), limit(50));
+  const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'), limit(500));
   const snap = await getDocs(q);
   allOrdersData = [];
   let totalRevenue = 0;
-  snap.forEach(d => { const o = { id: d.id, ...d.data() }; allOrdersData.push(o); totalRevenue += o.tokensUsed || 0; });
+  let courtRevenue = {};
+
+  snap.forEach(d => { 
+    const o = { id: d.id, ...d.data() }; 
+    allOrdersData.push(o); 
+    if (o.status !== 'cancelled') {
+      totalRevenue += o.tokensUsed || 0; 
+      if (o.foodCourt) {
+        courtRevenue[o.foodCourt] = (courtRevenue[o.foodCourt] || 0) + (o.tokensUsed || 0);
+      }
+    }
+  });
+
   document.getElementById('statOrders').textContent = allOrdersData.length;
   document.getElementById('statRevenue').textContent = '🪙 ' + totalRevenue;
-  renderOrdersTable(allOrdersData);
+  
+  // Render Revenue Table
+  const revBody = document.getElementById('revenueTableBody');
+  const courts = Object.keys(courtRevenue);
+  if (courts.length === 0) {
+    revBody.innerHTML = '<tr><td colspan="2" class="empty-state">No revenue data yet.</td></tr>';
+  } else {
+    revBody.innerHTML = courts.map(c => `
+      <tr>
+        <td style="font-weight:600; color:var(--orange-light)">📍 ${c}</td>
+        <td><span class="token-badge">🪙 ${courtRevenue[c]}</span></td>
+      </tr>
+    `).join('');
+  }
+
+  renderOrdersTable(allOrdersData.slice(0, 50)); // Only render top 50 in the table
 }
 
 function renderOrdersTable(orders) {
   const tbody = document.getElementById('ordersTableBody');
   if (orders.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No orders yet.</td></tr>'; return; }
   tbody.innerHTML = orders.map(o => {
-    const sc = { pending:'sb-pending', preparing:'sb-preparing', ready:'sb-ready' };
-    const sl = { pending:'🟡 Pending', preparing:'🟠 Preparing', ready:'✅ Ready' };
+    const sc = { pending:'sb-pending', preparing:'sb-preparing', ready:'sb-ready', cancelled:'sb-pending' };
+    const sl = { pending:'🟡 Pending', preparing:'🟠 Preparing', ready:'✅ Ready', cancelled:'❌ Cancelled' };
     const status = o.status || 'pending';
     return `
     <tr>
@@ -609,14 +662,23 @@ async function loadCourtOrders() {
   const tbody = document.getElementById('courtOrdersBody');
   tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Loading…</td></tr>';
   try {
-    const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'), limit(100));
+    const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'), limit(500));
     const snap = await getDocs(q);
     courtOrdersCache = [];
+    let courtRevenue = 0;
+
     snap.forEach(d => {
       const o = { id: d.id, ...d.data() };
       // Match court name — foodCourt field can be a single court or comma-separated
-      if (o.foodCourt && o.foodCourt.includes(loggedInCourtName)) courtOrdersCache.push(o);
+      if (o.foodCourt && o.foodCourt.includes(loggedInCourtName)) {
+        courtOrdersCache.push(o);
+        if (o.status !== 'cancelled') {
+          courtRevenue += o.tokensUsed || 0;
+        }
+      }
     });
+
+    document.getElementById('courtStatRevenue').textContent = '🪙 ' + courtRevenue;
     renderCourtOrders();
   } catch(e) {
     tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Could not load orders.</td></tr>';
@@ -632,7 +694,25 @@ function renderCourtOrders() {
   }
   tbody.innerHTML = filtered.map(o => {
     const status = o.status || 'pending';
-    const sc = { pending:'sb-pending', preparing:'sb-preparing', ready:'sb-ready' };
+    const sc = { pending:'sb-pending', preparing:'sb-preparing', ready:'sb-ready', cancelled:'sb-pending' };
+    const sl = { pending:'🟡 Pending', preparing:'🟠 Preparing', ready:'✅ Ready', cancelled:'❌ Cancelled' };
+    
+    let updateCell = '';
+    if (status === 'cancelled') {
+      updateCell = '<span style="color:var(--muted);font-size:12px;">Cancelled</span>';
+    } else {
+      updateCell = `
+        <div style="display:flex;gap:6px;align-items:center;">
+          <select class="status-select" onchange="updateOrderStatus('${o.id}', this.value)">
+            <option value="pending"  ${status==='pending'  ?'selected':''}>🟡 Pending</option>
+            <option value="preparing"${status==='preparing'?'selected':''}>🟠 Preparing</option>
+            <option value="ready"    ${status==='ready'    ?'selected':''}>✅ Ready</option>
+          </select>
+          ${status === 'pending' ? `<button class="btn btn-red btn-sm" style="padding:4px 8px;font-size:11px;" onclick="cancelOrder('${o.id}', '${o.userId}', ${o.tokensUsed})">Cancel</button>` : ''}
+        </div>
+      `;
+    }
+
     return `
     <tr>
       <td style="font-family:'Syne',sans-serif;font-size:13px;color:var(--orange)">#${o.id.slice(-6).toUpperCase()}</td>
@@ -640,14 +720,8 @@ function renderCourtOrders() {
       <td style="font-size:12px;max-width:160px;">${(o.items||[]).filter(i=> !loggedInCourtName || i.court === loggedInCourtName || !i.court).map(i=>`<span style="display:block;color:var(--muted)">${i.name} ×${i.qty}</span>`).join('')}</td>
       <td><span class="token-badge">🪙 ${o.tokensUsed||0}</span></td>
       <td style="font-size:12px;color:var(--orange-light)">${o.pickupSlotLabel||'—'}</td>
-      <td><span class="sb ${sc[status]}">${status.charAt(0).toUpperCase()+status.slice(1)}</span></td>
-      <td>
-        <select class="status-select" onchange="updateOrderStatus('${o.id}', this.value)">
-          <option value="pending"  ${status==='pending'  ?'selected':''}>🟡 Pending</option>
-          <option value="preparing"${status==='preparing'?'selected':''}>🟠 Preparing</option>
-          <option value="ready"    ${status==='ready'    ?'selected':''}>✅ Ready</option>
-        </select>
-      </td>
+      <td><span class="sb ${sc[status]}">${sl[status]}</span></td>
+      <td>${updateCell}</td>
     </tr>`;
   }).join('');
 
@@ -658,6 +732,13 @@ function renderCourtOrders() {
   document.getElementById('tabPreparing').textContent= `🟠 Preparing (${counts.preparing})`;
   document.getElementById('tabReady').textContent    = `✅ Ready (${counts.ready})`;
   document.getElementById('tabAll').textContent      = `📋 All (${courtOrdersCache.length})`;
+
+  // Play sound if new pending order arrived
+  if (counts.pending > previousPendingCount) {
+    const alertSound = document.getElementById('alertSound');
+    if (alertSound) alertSound.play().catch(e => console.log('Audio playback prevented:', e));
+  }
+  previousPendingCount = counts.pending;
 }
 
 window.setCourtTab = function(tab) {
@@ -677,6 +758,22 @@ window.updateOrderStatus = async function(orderId, newStatus) {
     showToast(`Order status → ${newStatus}`);
   } catch(e) {
     showToast('Failed to update status');
+  }
+};
+
+window.cancelOrder = async function(orderId, userId, tokensUsed) {
+  if (!confirm(`Cancel this order and refund ${tokensUsed} tokens?`)) return;
+  try {
+    // 1. Update order status to 'cancelled'
+    await updateDoc(doc(db, 'orders', orderId), { status: 'cancelled' });
+    
+    // 2. Refund tokens to user
+    await updateDoc(doc(db, 'users', userId), { tokens: increment(tokensUsed) });
+    
+    showToast('Order cancelled and tokens refunded.');
+    loadCourtOrders();
+  } catch(e) {
+    showToast('Failed to cancel order');
   }
 };
 
