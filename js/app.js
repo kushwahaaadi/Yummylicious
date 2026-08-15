@@ -1,10 +1,9 @@
-import { foodCourts } from './data.js';
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, updateDoc, addDoc,
   collection, query, where, orderBy, getDocs,
-  serverTimestamp, increment
+  serverTimestamp, increment, runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // ── Firebase Config ──
@@ -29,6 +28,18 @@ let cart = [];
 let currentFilter = 'all';
 let currentCourt = null;
 let selectedSlot = null;
+let foodCourts = {};
+
+async function fetchMenus() {
+  try {
+    const snap = await getDocs(collection(db, 'foodCourts'));
+    snap.forEach(doc => {
+      foodCourts[doc.id] = doc.data();
+    });
+  } catch(e) {
+    console.error("Failed to fetch menus", e);
+  }
+}
 
 const PLACEHOLDER = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=70';
 
@@ -335,7 +346,11 @@ window.toggleMobileMenu = function () {
 //  NAVIGATION — Smooth Page Transitions
 // ══════════════════════════════════════════
 
-window.showOrderPage = function (courtName) {
+window.showOrderPage = async function (courtName) {
+  if (Object.keys(foodCourts).length === 0) {
+    await fetchMenus();
+  }
+  
   currentCourt = courtName;
   currentFilter = 'all';
   selectedSlot = null;
@@ -993,6 +1008,76 @@ window.redeemVoucher = async function () {
 };
 
 // ══════════════════════════════════════════
+//  PEER-TO-PEER TRANSFER
+// ══════════════════════════════════════════
+window.transferTokens = async function () {
+  const email = document.getElementById('transferEmail').value.trim().toLowerCase();
+  const amount = parseInt(document.getElementById('transferAmount').value, 10);
+  const msgEl = document.getElementById('transferMsg');
+  
+  if (!email || !amount || amount <= 0) {
+    msgEl.innerHTML = '<span style="color:var(--danger);">⚠️ Enter valid email and amount.</span>';
+    return;
+  }
+  
+  if (!currentUser) {
+    msgEl.innerHTML = '<span style="color:var(--danger);">⚠️ Please log in.</span>';
+    return;
+  }
+  
+  if (email === currentUser.email) {
+    msgEl.innerHTML = '<span style="color:var(--danger);">⚠️ Cannot transfer to yourself.</span>';
+    return;
+  }
+
+  if (amount > userTokens) {
+    msgEl.innerHTML = '<span style="color:var(--danger);">⚠️ Insufficient tokens.</span>';
+    return;
+  }
+
+  try {
+    msgEl.innerHTML = '<span style="color:var(--primary);">Processing...</span>';
+    
+    // Find the receiver user
+    const q = query(collection(db, 'users'), where('email', '==', email));
+    const snap = await getDocs(q);
+    
+    if (snap.empty) {
+      msgEl.innerHTML = '<span style="color:var(--danger);">⚠️ User not found.</span>';
+      return;
+    }
+    
+    const receiverDoc = snap.docs[0];
+    const receiverRef = receiverDoc.ref;
+    const senderRef = doc(db, 'users', currentUser.uid);
+
+    await runTransaction(db, async (transaction) => {
+      const senderDoc = await transaction.get(senderRef);
+      if (!senderDoc.exists()) throw new Error("Sender does not exist!");
+      
+      const currentTokens = senderDoc.data().tokens || 0;
+      if (currentTokens < amount) throw new Error("Insufficient tokens.");
+      
+      transaction.update(senderRef, { tokens: currentTokens - amount });
+      transaction.update(receiverRef, { tokens: increment(amount) });
+    });
+
+    msgEl.innerHTML = `<span style="color:var(--success);">✅ Successfully transferred ${amount} tokens to ${email}.</span>`;
+    document.getElementById('transferEmail').value = '';
+    document.getElementById('transferAmount').value = '';
+    
+    // Update local state and UI
+    userTokens -= amount;
+    updateTokenDisplays();
+    document.getElementById('walletBalance').textContent = userTokens;
+
+  } catch(e) {
+    console.error(e);
+    msgEl.innerHTML = `<span style="color:var(--danger);">⚠️ ${e.message}</span>`;
+  }
+};
+
+// ══════════════════════════════════════════
 //  CONTACT POPUP
 // ══════════════════════════════════════════
 
@@ -1031,5 +1116,73 @@ window.addEventListener('scroll', () => {
     btn.classList.add('visible');
   } else {
     btn.classList.remove('visible');
+  }
+});
+
+// ══════════════════════════════════════════
+//  GLOBAL SEARCH
+// ══════════════════════════════════════════
+document.getElementById('globalSearchInput')?.addEventListener('input', async (e) => {
+  const query = e.target.value.toLowerCase();
+  const searchSection = document.getElementById('globalSearchSection');
+  const courtsSection = document.getElementById('courtsSection');
+  const resultsContainer = document.getElementById('globalSearchResults');
+  
+  if (!searchSection || !courtsSection || !resultsContainer) return;
+  
+  if (query.length < 2) {
+    searchSection.style.display = 'none';
+    courtsSection.style.display = 'block';
+    return;
+  }
+  
+  if (Object.keys(foodCourts).length === 0) {
+    await fetchMenus();
+  }
+  
+  searchSection.style.display = 'block';
+  courtsSection.style.display = 'none';
+  resultsContainer.innerHTML = '';
+  
+  let found = 0;
+  for (const [courtName, court] of Object.entries(foodCourts)) {
+    court.dishes.forEach((dish) => {
+      if (dish.name.toLowerCase().includes(query)) {
+        found++;
+        const dotColor = dish.veg ? 'var(--veg)' : 'var(--nonveg)';
+        const delay = (found % 10) + 1;
+        
+        const card = document.createElement('div');
+        card.className = `dish-card fade-up delay-${delay}`;
+        card.style.cursor = 'pointer';
+        card.onclick = () => {
+          document.getElementById('globalSearchInput').value = '';
+          searchSection.style.display = 'none';
+          courtsSection.style.display = 'block';
+          showOrderPage(courtName).then(() => {
+            const localSearch = document.getElementById('searchInput');
+            localSearch.value = dish.name;
+            filterDishes();
+          });
+        };
+        
+        card.innerHTML = `
+          <div class="dish-img-wrap skeleton">
+            <img src="${dish.image || PLACEHOLDER}" alt="${dish.name}" loading="lazy" onload="this.parentElement.classList.remove('skeleton')">
+          </div>
+          <div class="dish-body">
+            <div class="dish-type-dot" style="background:${dotColor};border-color:${dotColor};"></div>
+            <div class="dish-name">${dish.name}</div>
+            <div class="dish-price">₹ ${dish.price}</div>
+            <div style="font-size:12px; color:var(--primary); margin-top:10px;">Available at ${courtName} →</div>
+          </div>
+        `;
+        resultsContainer.appendChild(card);
+      }
+    });
+  }
+  
+  if (found === 0) {
+    resultsContainer.innerHTML = '<div style="color: #fff; opacity: 0.7; grid-column: 1/-1;">No dishes found. Try another search.</div>';
   }
 });

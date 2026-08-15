@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login | Yummylicious</title>
+<meta name="description" content="Login or Sign Up for Yummylicious. Order food, skip the queue, and pay with tokens.">
+<link rel="manifest" href="manifest.json">
+<title>Login & Sign Up | Yummylicious</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -256,11 +258,11 @@ body {
     <div class="form-title">Welcome back 👋</div>
     <div class="form-sub">Login to access your token wallet</div>
     <div class="form-group">
-      <label>Email Address</label>
+      <label for="loginEmail">Email Address</label>
       <input type="email" id="loginEmail" placeholder="your@email.com">
     </div>
     <div class="form-group">
-      <label>Password</label>
+      <label for="loginPassword">Password</label>
       <input type="password" id="loginPassword" placeholder="••••••••">
     </div>
     <button class="submit-btn" id="loginBtn" onclick="login()">Login</button>
@@ -272,15 +274,15 @@ body {
     <div class="form-title">Create Account 🍽️</div>
     <div class="form-sub">Sign up and get 100 free tokens to start ordering</div>
     <div class="form-group">
-      <label>Full Name</label>
+      <label for="signupName">Full Name</label>
       <input type="text" id="signupName" placeholder="Aaditya Kushwaha">
     </div>
     <div class="form-group">
-      <label>Email Address</label>
+      <label for="signupEmail">Email Address</label>
       <input type="email" id="signupEmail" placeholder="your@bennett.edu.in">
     </div>
     <div class="form-group">
-      <label>Password</label>
+      <label for="signupPassword">Password</label>
       <input type="password" id="signupPassword" placeholder="Min. 6 characters" oninput="checkPasswordStrength(this.value)">
       <div class="password-strength" id="passwordStrength">
         <div class="password-strength-bar" id="passwordStrengthBar"></div>
@@ -441,6 +443,13 @@ window.checkPasswordStrength = function(password) {
     container.appendChild(el);
   }
 })();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+  }
 </script>
 </body>
 </html>

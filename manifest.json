@@ -1,0 +1,16 @@
+{
+  "name": "Yummylicious Campus Food",
+  "short_name": "Yummylicious",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff5252",
+  "description": "Bennett University Campus Food Courts. Order food, skip the queue, and pay with tokens.",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

@@ -157,7 +157,7 @@ body::after {
   align-items: center;
   padding: 0 5%;
   height: var(--nav-h);
-  background: rgba(9,9,11,0.72);
+  background: rgba(9,9,11,0.90);
   backdrop-filter: blur(24px) saturate(1.4);
   -webkit-backdrop-filter: blur(24px) saturate(1.4);
   border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -2293,6 +2293,14 @@ body::after {
 @media (max-width: 768px) {
   .nav-center { display: none; }
   .mobile-menu-btn { display: flex; }
+  .nav-right { gap: 8px; }
+  .login-btn { padding: 8px 12px; font-size: 12px; }
+  .token-pill { padding: 6px 10px; font-size: 12px; }
+  .user-menu-btn { padding: 6px 10px; font-size: 12px; }
+  #userName { display: none; }
+  .cart-pill { font-size: 0; padding: 8px; } 
+  .cart-pill svg { margin-right: 0; width: 20px; height: 20px; }
+  .cart-pill .cart-count-display { font-size: 12px; margin-left: 4px; }
   .hero { padding: 80px 5% 50px; }
   .hero-stats { flex-direction: column; border-radius: var(--radius-sm); width: 100%; max-width: 300px; }
   .hero-stat-divider { width: 80%; height: 1px; }
@@ -2314,7 +2322,8 @@ body::after {
   .filter-btns { width: 100%; justify-content: flex-start; }
   .how-steps { gap: 12px; }
   .how-step { min-width: 160px; padding: 22px 16px; }
-  .promo-banner { flex-direction: column; text-align: center; padding: 18px 22px; }
+  .promo-banner { flex-direction: column; text-align: center; padding: 18px 22px; margin-bottom: 20px; }
+  .how-it-works { padding-bottom: 30px; }
   .hero-cta-btn { padding: 14px 28px; font-size: 15px; }
   .marquee-item { font-size: 13px; }
   .footer-social { justify-content: center; }
@@ -2327,6 +2336,7 @@ body::after {
   .cart-item-row { grid-template-columns: 1fr auto auto; gap: 8px; }
   .cart-item-price { display: none; }
   .how-step-icon { font-size: 28px; }
+  .how-step { min-width: 100%; }
 }
 
 /* ══════════════════════════════════════════
@@ -2339,3 +2349,25 @@ body::after {
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255,107,0,0.35); }
+
+/* Global Search */
+.global-search-input {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  margin-left: 20px;
+  width: 200px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.global-search-input:focus {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.1);
+  width: 250px;
+}
+.global-search-input::placeholder {
+  color: rgba(255,255,255,0.5);
+}

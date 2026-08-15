@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Admin Dashboard for Yummylicious. Manage food courts, tokens, and orders.">
+<link rel="manifest" href="manifest.json">
 <title>Admin Panel | Yummylicious</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -290,11 +292,11 @@ tr:hover td { background: rgba(255,255,255,0.015); }
     <div class="panel">
       <div class="form-row">
         <div class="fg">
-          <label>Student Email</label>
+          <label for="targetEmail">Student Email</label>
           <input type="email" id="targetEmail" placeholder="student@bennett.edu.in">
         </div>
         <div class="fg">
-          <label>Tokens to Add</label>
+          <label for="tokenAmount">Tokens to Add</label>
           <input type="number" id="tokenAmount" placeholder="e.g. 200" min="1">
         </div>
         <button class="btn btn-orange" onclick="addTokensToUser()">Add Tokens</button>
@@ -309,11 +311,11 @@ tr:hover td { background: rgba(255,255,255,0.015); }
     <div class="panel">
       <div class="form-row">
         <div class="fg">
-          <label>Token Value</label>
+          <label for="voucherValue">Token Value</label>
           <input type="number" id="voucherValue" placeholder="e.g. 100" min="1">
         </div>
         <div class="fg">
-          <label>How Many Codes</label>
+          <label for="voucherCount">How Many Codes</label>
           <input type="number" id="voucherCount" placeholder="e.g. 10" min="1" max="50">
         </div>
         <button class="btn btn-green" onclick="generateVouchers()">Generate</button>
@@ -809,6 +811,13 @@ window.showToast = function(msg) {
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 };
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+  }
 </script>
 </body>
 </html>
