@@ -37,7 +37,18 @@ async function fetchMenus() {
       foodCourts[doc.id] = doc.data();
     });
   } catch(e) {
-    console.error("Failed to fetch menus", e);
+    console.error("Failed to fetch menus from Firestore", e);
+  }
+
+  // Fallback: if Firestore returned nothing, use local data
+  if (Object.keys(foodCourts).length === 0) {
+    try {
+      const { foodCourts: localData } = await import('./data.js');
+      Object.assign(foodCourts, localData);
+      console.info("Using local menu data as fallback");
+    } catch(e2) {
+      console.error("Failed to load local menu data", e2);
+    }
   }
 }
 
@@ -349,6 +360,21 @@ window.toggleMobileMenu = function () {
 window.showOrderPage = async function (courtName) {
   if (Object.keys(foodCourts).length === 0) {
     await fetchMenus();
+  }
+
+  // Guard: if court data is still missing, show an error instead of crashing
+  if (!foodCourts[courtName]) {
+    console.error(`Menu data for "${courtName}" not found.`);
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    const toastIcon = document.getElementById('toastIcon');
+    if (toast && toastMsg) {
+      toastIcon.textContent = '⚠️';
+      toastMsg.textContent = `Could not load menu for ${courtName}. Please try again.`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+    return;
   }
   
   currentCourt = courtName;
